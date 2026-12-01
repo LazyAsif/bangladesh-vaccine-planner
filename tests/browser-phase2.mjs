@@ -4,6 +4,10 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 export async function exerciseProfiles({page,rpc,until,profile,upgrade,disconnect,rollback}){
+  if(process.argv.includes('--dashboard-only') || process.argv.includes('--dashboard-upgrade')){
+    const {exerciseDashboard}=await import('./browser-phase3.mjs');
+    return exerciseDashboard({page,rpc,until,upgrade,disconnect,rollback});
+  }
   if(process.argv.includes('--navigation-only')){
     upgrade();
     const {checkNavigation}=await import('./navigation-phase2.mjs');
@@ -37,6 +41,23 @@ export async function exerciseProfiles({page,rpc,until,profile,upgrade,disconnec
     assert.ok(ok,'available control '+id);
   };
   const waitFor=async expr=>until(()=>run(expr),expr);
+  async function checkDashboard(id,unavailable=false){
+    const hash=await run('location.hash'), stored=await value(F);
+    await run('location.hash="dashboard"');await waitFor('document.body.dataset.plannerView==="dashboard"');
+    if(unavailable){
+      assert.equal(await run('!!document.querySelector(".dash-metrics")'),false);
+      assert.match(await run('document.querySelector("#dashboard-status").textContent'),/pending edit/);
+    }else{
+      const record=JSON.parse(stored).profilesById[id].record;
+      const expected=await run(`(()=>{const record=${j(record)}, day=CVPDashboard.dhakaDay(),id=${j(id)};
+        const m=CVPDashboard.derive({childId:id,recordSnapshot:record,engineRows:CVPDashboard.engineRows(id,record,sec,day),programme:sec,asOfDhakaDate:day});
+        return [m.metrics.completed,m.metrics.needs_review,m.timeline.map(r=>r.title[lang])]})()`);
+      const shown=await run('[Number(document.querySelectorAll(".dash-metrics dd")[2].textContent),Number(document.querySelectorAll(".dash-metrics dd")[5].textContent),[...document.querySelectorAll(".dash-timeline h3")].map(n=>n.textContent)]');
+      assert.deepEqual(shown,expected);assert.equal(await run('recordPanel.dashboardContext().childId'),id);
+    }
+    await run('location.hash='+j(hash));await waitFor('document.body.dataset.plannerView!=="dashboard"');
+    assert.equal(await value(F),stored);
+  }
   const settle=()=>waitFor('!document.querySelector("#backup-file").disabled || (document.querySelector("#profile-preview").hidden===false && !document.querySelector("#cancel-profile")?.disabled)');
   const field=(id,v)=>run('(()=>{const e=document.getElementById('+j(id)+');e.value='+j(v)+';e.dispatchEvent(new Event("input",{bubbles:true}))})()');
   const change=async id=>{await run('(()=>{const s=document.querySelector("#profile-select");s.value='+j(id)+';s.dispatchEvent(new Event("change"))})()');await settle()};
@@ -92,7 +113,7 @@ export async function exerciseProfiles({page,rpc,until,profile,upgrade,disconnec
   const old=await page();await old.visit('/');
   upgrade();
   await run('(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update()})()');
-  await waitFor('caches.keys().then(keys=>keys.includes("bd-child-vax-public-phase2-r3")&&!keys.includes("bd-child-vax-public-phase1-r3"))');
+  await waitFor('caches.keys().then(keys=>keys.includes("bd-child-vax-public-phase3-r1")&&!keys.includes("bd-child-vax-public-phase1-r3"))');
   await a.visit('/index.html');
   assert.ok(await run('document.querySelector("#migrate-v4")&&!!document.querySelector("#migrate-v3")'));
   await checkZero(async()=>{await click('profile-entry');await waitFor('document.body.dataset.plannerView==="children"');await click('migrate-v3');assert.match(await preview(),/v3/);await click('cancel-profile')});
@@ -126,17 +147,21 @@ export async function exerciseProfiles({page,rpc,until,profile,upgrade,disconnec
   const bClinical=(await f()).profilesById[B].record;
   assert.equal(bClinical.actual.g1,'2024-06-08');assert.equal(bClinical.ov.g1,'2024-06-06');assert.equal(bClinical.rotaBrand,'rotateq');assert.equal(bClinical.done.g0,true);
   assert.deepEqual((await f()).profilesById[A].record,r);
+  await checkDashboard(B);
   await click('edit-child');await field('nm','discard me');await navigate('chart');
   await checkZero(async()=>{await change(A);await click('cancel-profile');assert.equal(await run('document.querySelector("#nm").value'),'discard me')});
+  await checkDashboard(B,true);
   await change(A);await click('discard-switch');await settle();assert.equal((await f()).activeChildId,A);assert.deepEqual((await f()).profilesById[B].record,bClinical);
   await click('edit-child');await field('dob','2024-05-01');await click('go');assert.match(await preview(),/precede/);await confirm();
   const corrected=(await f()).profilesById[A].record;
   assert.deepEqual({...corrected,dob:r.dob,t:r.t},r);
+  await checkDashboard(A);
   await click('edit-child');await field('nm','Saved after retry');await change(B);
   await run('window.realWrite=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===CVPProfiles.key)throw new DOMException("Synthetic quota","QuotaExceededError");return window.realWrite.call(this,k,v)}');
   await click('save-switch');await settle();
   assert.match(await run('document.querySelector("#profile-status").textContent'),/write failed/);
   assert.equal((await f()).activeChildId,A);assert.equal(await run('document.querySelector("#nm").value'),'Saved after retry');
+  await checkDashboard(A,true);
   await run('Storage.prototype.setItem=window.realWrite');await click('save-switch');await settle();
   assert.equal((await f()).activeChildId,B);assert.equal((await f()).profilesById[A].record.name,'Saved after retry');
   console.log('PASS profile isolation, hidden history, exact original name, DOB warning, Save/Discard/Cancel and quota failure with intact draft');
@@ -147,6 +172,7 @@ export async function exerciseProfiles({page,rpc,until,profile,upgrade,disconnec
     await choose(raw);await confirm();const added=await f();
     assert.ok(!beforeRestore.profilesById[added.activeChildId]);
     assert.deepEqual(added.profilesById[added.activeChildId].record,raw===childFile?bClinical:r);
+    await checkDashboard(added.activeChildId);
   }
   assert.equal(Object.keys((await f()).profilesById).length,5);
   await checkZero(async()=>{for(const raw of ['{','{"dob":"2024-01-01","dob":"2024-01-02"}',j(r)+' '.repeat(1024*1024)]){
@@ -158,6 +184,7 @@ export async function exerciseProfiles({page,rpc,until,profile,upgrade,disconnec
   assert.equal(Object.keys((await f()).profilesById).length,5);
   await run('Storage.prototype.setItem=window.sessionWrite');await confirm();await a.visit('/index.html');
   const after=await f();assert.deepEqual({...after,revision:beforeRestore.revision},beforeRestore);
+  await checkDashboard(after.activeChildId);
   const other=await page();await other.visit('/index.html');
   await choose(childFile);
   await other.run('document.querySelector("#s-a").click();document.querySelector("#rows input[type=checkbox][data-id=g0]").click()');
@@ -270,7 +297,7 @@ export async function exerciseProfiles({page,rpc,until,profile,upgrade,disconnec
     assert.equal(await readOnly.run('document.querySelector("#add-child").disabled && !document.querySelector("#export-family").disabled'),true);
     const ics=await download('cvp-ics','child-vaccine-planner.ics');assert.match(ics,/BEGIN:VEVENT/);
     assert.ok(ics.includes('DTSTART;VALUE=DATE:'+dob.replaceAll('-','')));
-    const cached=await run('caches.open("bd-child-vax-public-phase2-r3").then(async c=>(await c.keys()).map(r=>new URL(r.url).pathname))');
+    const cached=await run('caches.open("bd-child-vax-public-phase3-r1").then(async c=>(await c.keys()).map(r=>new URL(r.url).pathname))');
     for(const name of ['profiles-ui.js','profiles-v1.js','profiles-v1.css'])assert.ok(cached.includes('/assets/'+name));
     disconnect();const pwa=await page();await pwa.visit('/index.html');
     assert.equal(await pwa.run('S.dob'),dob);assert.equal(await pwa.run('document.querySelector("#profile-select").value'),selected);
@@ -280,12 +307,12 @@ export async function exerciseProfiles({page,rpc,until,profile,upgrade,disconnec
     rollback();
     const updateWorker=()=>run('(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update()})()');
     await updateWorker();
-    await waitFor('caches.keys().then(k=>k.includes("bd-child-vax-public-phase1-r3")&&!k.includes("bd-child-vax-public-phase2-r3"))');
+    await waitFor('caches.keys().then(k=>k.includes("bd-child-vax-public-phase1-r3")&&!k.includes("bd-child-vax-public-phase3-r1"))');
     await a.visit('/index.html');
     assert.equal(await run('!document.querySelector("#profiles") && S.name===JSON.parse(localStorage.getItem(CVPBackup.keys[0])).name'),true);
     assert.equal(await value(F),savedFamily);
     upgrade();await updateWorker();
-    await waitFor('caches.keys().then(k=>k.includes("bd-child-vax-public-phase2-r3")&&!k.includes("bd-child-vax-public-phase1-r3"))');
+    await waitFor('caches.keys().then(k=>k.includes("bd-child-vax-public-phase3-r1")&&!k.includes("bd-child-vax-public-phase1-r3"))');
     await a.visit('/index.html');
     assert.equal(await run('document.querySelector("#profile-select").value'),selected);
     assert.equal(await value(F),savedFamily);assert.equal(await value(v3),savedV3);assert.equal(await value(v4),savedV4);

@@ -68,8 +68,8 @@ export async function checkNavigation({page,rpc,until,disconnect}){
   assert.equal(summary[0],summary[1]+' · '+summary[2]);
   console.log('PASS friendly bilingual DOB labels, stable duplicate numbers after switch/reload/deletion, exact record isolation and separated next dose/date');
 
-  const en=['See Chart','Articles','Sources','Vaccine Centres','My Children','Backup & Restore','About','Privacy','Contact'];
-  const bn=['চার্ট দেখুন','নিবন্ধ','উৎস','টিকাদান কেন্দ্র','আমার শিশুরা','ব্যাকআপ ও পুনরুদ্ধার','সম্পর্কে','গোপনীয়তা','যোগাযোগ'];
+  const en=['See Chart','Dashboard','Articles','Sources','Vaccine Centres','My Children','Backup & Restore','About','Privacy','Contact'];
+  const bn=['চার্ট দেখুন','ড্যাশবোর্ড','নিবন্ধ','উৎস','টিকাদান কেন্দ্র','আমার শিশুরা','ব্যাকআপ ও পুনরুদ্ধার','সম্পর্কে','গোপনীয়তা','যোগাযোগ'];
   for(const path of ['/index.html','/articles/bcg/index.html','/sources/index.html','/centres/index.html','/about/index.html','/privacy/index.html','/contact/index.html','/medical-disclaimer/index.html','/404.html']){
     await a.visit(path);
     for(const lang of ['en','bn']){
@@ -77,7 +77,7 @@ export async function checkNavigation({page,rpc,until,disconnect}){
       for(const menu of ['#site-menu-panel','.cvp-more-dialog']){
         const items=await run('[...document.querySelectorAll("'+menu+' > a")].map(a=>a.querySelector(".cvp-only-'+lang+'").textContent)');
         assert.deepEqual(items,lang==='en'?en:bn,path+' '+menu);
-        assert.equal(await run('document.querySelectorAll("'+menu+' > a")[3].pathname'),'/centres/index.html');
+        assert.equal(await run('document.querySelectorAll("'+menu+' > a")[4].pathname'),'/centres/index.html');
       }
     }
   }
@@ -98,10 +98,10 @@ export async function checkNavigation({page,rpc,until,disconnect}){
   }
   await until(()=>run('!!navigator.serviceWorker.controller'),'offline ready');disconnect();await a.visit('/index.html');
   assert.equal(await run('["government","private"].every(k=>document.querySelector(\'a[href$="#\'+k+\'"]\')?.pathname==="/centres/index.html")'),true);
-  await run('document.querySelectorAll("#site-menu-panel > a")[3].click()');
+  await run('document.querySelectorAll("#site-menu-panel > a")[4].click()');
   await until(()=>run('location.pathname==="/centres/index.html" && document.readyState==="complete" && document.querySelector("#privateDivision")?.options.length>1'),'cached centres directory initialized');
   await run('document.getElementById("showGov").click()');assert.equal(await run('location.hash'),'#government');
   await run('document.getElementById("showPrivate").click()');assert.equal(await run('location.hash'),'#private');
   await a.visit('/unavailable/index.html');assert.ok(await run('document.body.textContent.includes("unavailable offline")'));
-  console.log('PASS nine links in exact desktop/More order, both languages, chart/profile/backup visibility, nested pages, government/private routes and offline Centres');
+  console.log('PASS ten links in exact desktop/More order, both languages, chart/profile/backup visibility, nested pages, government/private routes and offline Centres');
 }

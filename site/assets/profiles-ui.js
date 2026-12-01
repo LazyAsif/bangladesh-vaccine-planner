@@ -44,9 +44,28 @@ function startProfiles(host) {
     en:new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
   function displayDate(dob){return dateFormats[host.language()].format(new Date(dob+'T00:00:00Z'))}
   function pageView(){
-    return location.hash==='#profiles'?'children':location.hash==='#backup-panel'?'backup':'chart';
+    return location.hash==='#dashboard'?'dashboard':location.hash==='#profiles'?'children':location.hash==='#backup-panel'?'backup':'chart';
   }
   function record(){return snap.family?.profilesById[snap.family.activeChildId]?.record}
+  function dashboardContext(){
+    if(busy)return {state:'loading'};
+    const fresh=F.read(db);
+    if(fresh.state==='unreadable' || fresh.state==='damaged')return {state:fresh.state};
+    const id=snap.family?.activeChildId;
+    if(id && !fresh.family?.profilesById[id])return {state:'deleted'};
+    if(stale || fresh.raw!==snap.raw)return {state:'stale'};
+    if(!id){
+      if(fresh.state==='absent'){
+        const sources=B.readCandidates(db);
+        if(sources.some(c=>c.state==='unreadable'))return {state:'unreadable'};
+        if(sources.some(c=>c.record))return {state:'migration'};
+        if(sources.some(c=>c.state!=='absent'))return {state:'damagedLegacy'};
+      }
+      return {state:'empty'};
+    }
+    if(panel || dirty())return {state:'draft'};
+    return {state:'ready',childId:id,recordSnapshot:B.copy(record()),label:label(id,record())};
+  }
   function hasLegacy(){return legacy.some(c=>c.state!=='absent')}
   function dirty(){return !B.same(draft,record() || {}) || host.formDraft()}
   function label(id,r,numbers=displayNumbers){
@@ -353,12 +372,14 @@ function startProfiles(host) {
     el('original-name').hidden=!host.storedName();el('original-name').querySelector('pre').textContent=host.storedName();
     el('original-name').querySelector('span').textContent=tr('Original name (preserved unless edited)','মূল নাম (সম্পাদনা না করলে অপরিবর্তিত থাকবে)');
     renderPreview();
+    host.dashboardRefresh();
   }
   el('profile-select').onchange=e=>{const id=e.target.value;e.target.value=snap.family.activeChildId;switchChild(id)};
   window.addEventListener('hashchange',()=>{
     draw();
-    if(panel){el('profile-preview').focus();return}
     const view=pageView();
+    if(view==='dashboard'){el('dashboard-title').focus();return}
+    if(panel){el('profile-preview').focus();return}
     if(view==='children')(host.editing()?el('dob'):el('profile-title')).focus();
     else if(view==='backup')el('backup-title').focus();
     else if(location.hash==='#chart')(record()?el('profile-select'):el('profile-entry')).focus();
@@ -375,5 +396,5 @@ function startProfiles(host) {
     if(kind==='dob')el('err').textContent=tr(...message);draw();
   }
   queueMicrotask(compareLegacy);
-  return {initial:B.runtime(draft),edit,identity,draw,rejectDate,clearDateIssue(){message=null;dateIssue=null}};
+  return {initial:B.runtime(draft),edit,identity,draw,rejectDate,dashboardContext,clearDateIssue(){message=null;dateIssue=null}};
 }

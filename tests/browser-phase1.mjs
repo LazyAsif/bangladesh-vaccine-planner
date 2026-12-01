@@ -9,7 +9,7 @@ import {once} from 'node:events';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 
-const site=fileURLToPath(new URL('../site/',import.meta.url));
+const site=fileURLToPath(new URL(process.argv.includes('--historical-phase1')?'../.qa-phase2-baseline/':'../site/',import.meta.url));
 const binary=[process.env.CVP_TEST_BROWSER,'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium'].find(p=>p && fs.existsSync(p));
 if (!binary) throw Error('Set CVP_TEST_BROWSER to a Chromium executable.');
@@ -19,6 +19,8 @@ let legacy=true, offline=false;
 const phase2=process.argv.includes('--phase2');
 const previous=phase2?process.env.CVP_PHASE1_SITE:process.env.CVP_V110_SITE;
 const legacySite=previous && path.resolve(previous);
+const phase2Overlay=process.argv.includes('--dashboard-upgrade') && process.env.CVP_PHASE2_SITE && path.resolve(process.env.CVP_PHASE2_SITE);
+if(process.argv.includes('--dashboard-upgrade') && !phase2Overlay)throw Error('Set CVP_PHASE2_SITE to the released Phase 2 site or its changed-site directory.');
 if(phase2 && (!legacySite || !process.env.CVP_TEST_PFX))throw Error('Phase 2 upgrade QA requires CVP_PHASE1_SITE and CVP_TEST_PFX.');
 const tls=process.env.CVP_TEST_PFX;
 const serve=(req,res)=>{
@@ -31,8 +33,10 @@ const serve=(req,res)=>{
     res.end("self.addEventListener('install',e=>e.waitUntil(caches.open('bd-child-vax-public-v1.10').then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));");return;
   }
   const root=legacy && legacySite ? legacySite : site;
-  const file=path.resolve(root,'.'+route+(route.endsWith('/')?'index.html':''));
-  if(!file.startsWith(path.resolve(root)+path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
+  const roots=legacy && phase2Overlay?[phase2Overlay,root]:[root];
+  const file=roots.map(dir=>({dir:path.resolve(dir),file:path.resolve(dir,'.'+route+(route.endsWith('/')?'index.html':''))}))
+    .find(p=>p.file.startsWith(p.dir+path.sep) && fs.existsSync(p.file) && fs.statSync(p.file).isFile())?.file;
+  if(!file){res.writeHead(404);res.end();return;}
   res.setHeader('Content-Type',mime[path.extname(file)] || 'application/octet-stream');res.end(fs.readFileSync(file));
 };
 const server=tls ? https.createServer({pfx:Buffer.from(tls,'base64'),passphrase:''},serve) : http.createServer(serve);

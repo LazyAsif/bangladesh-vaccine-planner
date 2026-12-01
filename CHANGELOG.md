@@ -1,5 +1,12 @@
 # Child Vaccine Planner — Internal Changelog
 
+## Phase 3 preview · personalised Dashboard and vaccination timeline · 1 December 2026
+
+- Added a bilingual Dashboard between See Chart and Articles, with a compact shortcut for the selected child. Six summary cards show progress and planned timing for the active programme.
+- The timeline shows up to five outstanding dated visits or items. Upcoming covers tomorrow through day 30 in Bangladesh. A separate list keeps records with significant warnings visible, including completed items.
+- The Dashboard reads the verified family snapshot and existing schedule output. It distinguishes pending edits, migration, storage errors and stale selections, and leaves family, legacy and backup formats intact.
+- Added the Dashboard to public PWA cache `bd-child-vax-public-phase3-r1`. Local regression, accessibility-tree, offline upgrade and rollback results are in `QA_REPORT_PHASE_3.md`. Manual preview and rollback steps are in `DEPLOY_PHASE_3.md`.
+
 ## Phase 2 preview · final navigation and labels
 
 - Profile selectors, previews and confirmations now show the child's name and localized birth date. Children with matching names and birth dates receive friendly numbers. These display preferences are separate from profile IDs and vaccination records.

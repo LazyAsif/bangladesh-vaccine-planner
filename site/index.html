@@ -184,7 +184,7 @@ tr.det td{background:var(--accent-soft)!important}
 .site-main{max-width:900px;margin:0 auto;padding:24px 18px;line-height:1.72}.site-main h1{font-size:clamp(1.55rem,4vw,2.1rem);margin-bottom:10px}.site-main h2{font-size:1.2rem;margin-top:28px}.site-main a{color:var(--accent)}.site-main p,.site-main li{font-size:1rem}.site-main .lede{font-size:1.05rem;color:var(--mute)}.site-main .note{padding:13px;border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:6px}.site-main article{margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 @media(max-width:650px){.site-nav{padding:12px}.site-links{gap:9px}.site-links a{font-size:.78rem}.site-footer{padding:16px}.site-main{padding:18px 14px}}
 </style>
-<link href="./assets/install.css" rel="stylesheet"/><link href="assets/theme.css" rel="stylesheet"/><link href="assets/header-v1.4.css" rel="stylesheet"/><link href="./assets/language-v1.5.css" rel="stylesheet"/><link href="assets/ui-v1.6.css" rel="stylesheet"/><link href="assets/ui-v1.7.css" rel="stylesheet"/><link href="assets/ui-v1.8.css" rel="stylesheet"/><link href="assets/mobile-v1.9.css" rel="stylesheet"/><link href="assets/mobile-v1.10.css" rel="stylesheet"/><link href="assets/backup-v1.css" rel="stylesheet"/><link href="assets/profiles-v1.css" rel="stylesheet"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/></head>
+<link href="./assets/install.css" rel="stylesheet"/><link href="assets/theme.css" rel="stylesheet"/><link href="assets/header-v1.4.css" rel="stylesheet"/><link href="./assets/language-v1.5.css" rel="stylesheet"/><link href="assets/ui-v1.6.css" rel="stylesheet"/><link href="assets/ui-v1.7.css" rel="stylesheet"/><link href="assets/ui-v1.8.css" rel="stylesheet"/><link href="assets/mobile-v1.9.css" rel="stylesheet"/><link href="assets/mobile-v1.10.css" rel="stylesheet"/><link href="assets/backup-v1.css" rel="stylesheet"/><link href="assets/profiles-v1.css" rel="stylesheet"/><link href="assets/dashboard.css" rel="stylesheet"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="default" name="apple-mobile-web-app-status-bar-style"/></head>
 <body data-planner-view="chart">
 <header class="app-header"><nav aria-label="Site navigation" class="site-nav"><a class="site-brand" href="./index.html">💉 <span><span class="cvp-only-bn">শিশুর টিকার চার্ট</span><span class="cvp-only-en">Child Vaccine Planner</span></span></a><button aria-controls="site-menu-panel" aria-expanded="false" aria-label="Open navigation menu" class="site-menu-toggle" type="button"><span aria-hidden="true" class="site-menu-icon"><span></span><span></span><span></span></span><span class="site-menu-label"><span class="cvp-only-bn">মেনু</span><span class="cvp-only-en">Menu</span></span></button><div class="site-links" id="site-menu-panel"><a href="./index.html"><span class="cvp-only-bn">চার্ট দেখুন</span><span class="cvp-only-en">See Chart</span></a><a href="./articles/index.html"><span class="cvp-only-bn">নিবন্ধ</span><span class="cvp-only-en">Articles</span></a><a href="./sources/index.html"><span class="cvp-only-bn">উৎস</span><span class="cvp-only-en">Sources</span></a><a href="./about/index.html"><span class="cvp-only-bn">সম্পর্কে</span><span class="cvp-only-en">About</span></a><a href="./privacy/index.html"><span class="cvp-only-bn">গোপনীয়তা</span><span class="cvp-only-en">Privacy</span></a><a href="./contact/index.html"><span class="cvp-only-bn">যোগাযোগ</span><span class="cvp-only-en">Contact</span></a><div aria-label="Language / ভাষা" class="site-language-switch" role="group"><button aria-label="বাংলা ভাষা" aria-pressed="true" data-cvp-language="bn" type="button">বাংলা</button><button aria-label="English language" aria-pressed="false" data-cvp-language="en" type="button">English</button></div><button aria-label="Toggle light and dark mode" class="site-theme-btn" id="site-theme-button" type="button">◐ Theme</button><button class="site-install-btn" data-cvp-label-bn="অ্যাপ ইনস্টল" data-cvp-label-en="Install App" id="site-install-button" type="button">⬇ অ্যাপ ইনস্টল</button></div></nav></header>
 <main>
@@ -196,6 +196,7 @@ tr.det td{background:var(--accent-soft)!important}
 <h2 id="profile-title" tabindex="-1"></h2><label for="profile-select" id="profile-label"></label>
 <select id="profile-select"></select><p id="profile-current"></p><div id="profile-actions"></div>
 <a id="profile-entry" href="#profiles" hidden></a>
+<a href="#dashboard" id="dashboard-shortcut"><span class="cvp-only-en">View Dashboard</span><span class="cvp-only-bn">ড্যাশবোর্ড দেখুন</span></a>
 <div id="legacy-sources"></div><p id="profile-status" role="status"></p>
 <div id="profile-preview" tabindex="-1" hidden></div>
 </section>
@@ -222,6 +223,7 @@ tr.det td{background:var(--accent-soft)!important}
 </div>
 </aside>
 </div><section aria-label="Planner features" class="cvp-v18-benefits"><div><span class="cvp-v18-benefit-icon">◷</span><div><strong><span class="cvp-only-bn">তারিখের পরিকল্পনা</span><span class="cvp-only-en">Personalised dates</span></strong><p><span class="cvp-only-bn">জন্মতারিখ অনুযায়ী টিকার পরিকল্পনা</span><span class="cvp-only-en">Schedule based on date of birth</span></p></div></div><div><span class="cvp-v18-benefit-icon">✓</span><div><strong><span class="cvp-only-bn">ডোজ রেকর্ড</span><span class="cvp-only-en">Track every dose</span></strong><p><span class="cvp-only-bn">টিকা দেওয়ার প্রকৃত দিন সংরক্ষণ</span><span class="cvp-only-en">Keep actual vaccination dates</span></p></div></div><div><span class="cvp-v18-benefit-icon">♧</span><div><strong><span class="cvp-only-bn">শান্ত ও নিরাপদ অভিজ্ঞতা</span><span class="cvp-only-en">Designed for peace of mind</span></strong><p><span class="cvp-only-bn">অফলাইন ব্যবহারের সুবিধা</span><span class="cvp-only-en">Access your planner offline</span></p></div></div></section>
+<section id="dashboard" aria-labelledby="dashboard-title"><h1 id="dashboard-title" tabindex="-1"><span class="cvp-only-en">Dashboard</span><span class="cvp-only-bn">ড্যাশবোর্ড</span></h1><p id="dashboard-status" role="status"></p><div id="dashboard-content"></div></section>
 <section class="hide" id="view">
 <div aria-label="Section" class="tabs sec noprint" role="group"><button aria-pressed="true" id="s-g"></button><button aria-pressed="false" id="s-p"></button><button aria-pressed="false" id="s-a">সব / All</button></div>
 <div class="info" id="info"></div>
@@ -271,6 +273,7 @@ tr.det td{background:var(--accent-soft)!important}
 <script src="./assets/backup-v1.js"></script>
 <script src="./assets/profiles-v1.js"></script>
 <script src="./assets/profiles-ui.js"></script>
+<script src="./assets/dashboard.js"></script>
 <script>
 var T={
 bn:{t:"শিশুর টিকার চার্ট",tn:function(n){return n+"-এর টিকার চার্ট"},s:"সরকারি EPI ও ঐচ্ছিক বেসরকারি টিকা, তারিখসহ",sg:"সরকারি (EPI, বিনামূল্যে)",sp:"বেসরকারি (ঐচ্ছিক)",ov:"কার্ডের তারিখ (ঐচ্ছিক)",fg:["তারিখগুলো জন্ম তারিখ থেকে হিসাব করা আনুমানিক দিন। কার্ডের তারিখ ও কেন্দ্রের সেশনের দিনই চূড়ান্ত। কার্ডের তারিখ পেলে “কার্ডের তারিখ” ঘরে বসিয়ে দিন।","সব টিকার বয়স ও ডোজের ব্যবধান এক নয়। নির্ধারিত তারিখ ও কেন্দ্রের নির্দেশনা মিলিয়ে নিন।","পেন্টা হলো ডিপিটি, হেপাটাইটিস-বি ও হিবের একত্র টিকা। বিসিজি যক্ষ্মার, ওপিভি ও আইপিভি পোলিওর, পিসিভি নিউমোনিয়ার, এমআর হাম-রুবেলার, টিসিভি টাইফয়েডের টিকা।","হালকা অসুস্থতায় সাধারণত টিকা পিছানোর প্রয়োজন নেই; গুরুতর অসুস্থতা থাকলে স্বাস্থ্যকর্মীর মূল্যায়ন জরুরি।","কোনো ডোজ বাদ পড়লে স্বাস্থ্যকর্মীকে জানান। EPI-র সব টিকা ও কার্ড বিনামূল্যে।"],
@@ -394,33 +397,33 @@ function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n
 var predecessors={g2:"g1",g3:"g2",rv2:"rv1",rv3:"rv2",fl2:"fl1",vz2:"vz1",ha2:"ha1"};
 function baseDate(v,b){return v.a[0]==="d"?addD(b,v.a[1]):addM(b,v.a[1],v.a[2])}
 function minNext(id,d){return id==="vz2"?addM(d,3):id==="ha2"?addM(d,6):addD(d,28)}
-function selectedRota(){return S.rotaBrand||"unknown"}
+function selectedRota(record=S){return record.rotaBrand||"unknown"}
 function rotaMax(b){var x=selectedRota();return x==="rotarix"?addD(b,168):x==="rotateq"?addD(b,224):addM(b,8)}
 function ageCutoffs(b){return {routineFirst:addD(b,104), rotateqLabelFirst:addD(b,84),rotarixLast:addD(b,168),rotateqLast:addD(b,224),routineLast:addM(b,8)}}
 var DEFAULT_PRODUCTS={fluBrand:"unknown",fluHistory:"unknown",hepBrand:"unknown",varBrand:"unknown",varTiming:"early",mmrBrand:"unknown"};
-function products(){S.products=S.products||{};return Object.assign({},DEFAULT_PRODUCTS,S.products)}
+function products(record=S){return Object.assign({},DEFAULT_PRODUCTS,record.products)}
 function productLabel(kind){var p=products();return {rota:{unknown:"Unknown rotavirus product",rotarix:"Rotarix",rotateq:"RotaTeq",rotavac:"Rotavac",rotasiil:"Rotasiil","2":"Other 2-dose","3":"Other 3-dose"},flu:{unknown:"Unknown influenza product",influvac:"Influvac",vaxigrip:"Vaxigrip",other:"Other influenza product"},hepa:{unknown:"Unknown hepatitis A product",havrix:"Havrix Junior",vaqta:"Vaqta Paediatric",avaxim:"Avaxim Junior",other:"Other hepatitis A product"},var:{unknown:"Unknown varicella product",varilrix:"Varilrix",varivax:"Varivax",other:"Other varicella product"},mmr:{unknown:"Unknown MMR product",priorix:"Priorix",mmrii:"M-M-R II",mmrv:"MMRV (combined)",other:"Other MMR product"}}[kind][kind==="rota"?selectedRota():p[{flu:"fluBrand",hepa:"hepBrand",var:"varBrand",mmr:"mmrBrand"}[kind]]]||"Unknown"}
 function productForRow(id){return id.indexOf("rv")===0?"rota":id.indexOf("fl")===0?"flu":id.indexOf("ha")===0?"hepa":id.indexOf("vz")===0?"var":id==="mm"?"mmr":null}
-function productWarnings(r,b){var id=r.v.id, p=products(), cat=productForRow(id);if(!cat)return [];
- var notes=[],date=S.actual&&S.actual[id]?pd(S.actual[id]):r.d;
+function productWarnings(r,b,record){var id=r.v.id, p=products(record), cat=productForRow(id);if(!cat)return [];
+ var notes=[],date=record.actual&&record.actual[id]?pd(record.actual[id]):r.d;
  if(cat==="flu"){
-  if(p.fluBrand==="unknown"||p.fluBrand==="other") notes.push("Influenza product and paediatric age approval require clinician confirmation / ফ্লু টিকার বয়সসীমা যাচাই প্রয়োজন");
-  if(p.fluHistory==="unknown")notes.push("Flu history unknown: second dose provisional; clinician must confirm / ফ্লুর দ্বিতীয় ডোজ চিকিৎসক নিশ্চিত করবেন");
+  if(p.fluBrand==="unknown"||p.fluBrand==="other") notes.push({kind:"review",en:"Influenza product and paediatric age approval require clinician confirmation",bn:"ফ্লু টিকার বয়সসীমা যাচাই প্রয়োজন"});
+  if(p.fluHistory==="unknown")notes.push({kind:(id==="fl2"?"review":"warning"),en:"Flu history unknown: second dose provisional; clinician must confirm",bn:"ফ্লুর দ্বিতীয় ডোজ চিকিৎসক নিশ্চিত করবেন"});
  }
  if(cat==="hepa"){
-  if(p.hepBrand==="unknown"||p.hepBrand==="other")notes.push("Hepatitis A product and booster window require clinician confirmation / হেপাটাইটিস-এ টিকা যাচাই প্রয়োজন");
-  if(id==="ha2"&&p.hepBrand==="havrix"&&date>addM((S.actual&&S.actual.ha1)?pd(S.actual.ha1):r.parent.d,12))notes.push("Beyond Havrix Junior labelled 6–12-month booster window; clinician review / Havrix বুস্টার সময় যাচাই");
-  if(id==="ha2"&&p.hepBrand==="vaqta"&&date>addM((S.actual&&S.actual.ha1)?pd(S.actual.ha1):r.parent.d,18))notes.push("Beyond Vaqta paediatric labelled 6–18-month window; clinician review / Vaqta বুস্টার সময় যাচাই");
+  if(p.hepBrand==="unknown"||p.hepBrand==="other")notes.push({kind:"review",en:"Hepatitis A product and booster window require clinician confirmation",bn:"হেপাটাইটিস-এ টিকা যাচাই প্রয়োজন"});
+  if(id==="ha2"&&p.hepBrand==="havrix"&&date>addM((record.actual&&record.actual.ha1)?pd(record.actual.ha1):r.parent.d,12))notes.push({kind:"review",en:"Beyond Havrix Junior labelled 6–12-month booster window; clinician review",bn:"Havrix বুস্টার সময় যাচাই"});
+  if(id==="ha2"&&p.hepBrand==="vaqta"&&date>addM((record.actual&&record.actual.ha1)?pd(record.actual.ha1):r.parent.d,18))notes.push({kind:"review",en:"Beyond Vaqta paediatric labelled 6–18-month window; clinician review",bn:"Vaqta বুস্টার সময় যাচাই"});
  }
  if(cat==="var"){
-  if(p.varBrand==="unknown"||p.varBrand==="other")notes.push("Varicella product-specific timing requires clinician confirmation / চিকেনপক্স টিকার ব্যবধান যাচাই প্রয়োজন");
-  if(id==="vz2"&&p.varTiming==="early")notes.push("Early second dose (not the usual 4–6-year routine timing); vaccinator must confirm / দ্বিতীয় ডোজ আগে দেওয়ার পরিকল্পনা চিকিৎসক নিশ্চিত করবেন");
+  if(p.varBrand==="unknown"||p.varBrand==="other")notes.push({kind:"review",en:"Varicella product-specific timing requires clinician confirmation",bn:"চিকেনপক্স টিকার ব্যবধান যাচাই প্রয়োজন"});
+  if(id==="vz2"&&p.varTiming==="early")notes.push({kind:"review",en:"Early second dose (not the usual 4–6-year routine timing); vaccinator must confirm",bn:"দ্বিতীয় ডোজ আগে দেওয়ার পরিকল্পনা চিকিৎসক নিশ্চিত করবেন"});
  }
  if(cat==="mmr"){
-  notes.push("Coordinate private MMR with EPI MR; do not omit or substitute EPI doses automatically / EPI MR-এর বিকল্প স্বয়ংক্রিয়ভাবে নয়");
-  if(p.mmrBrand==="mmrv")notes.push("MMRV also contains varicella: check both records; higher febrile-seizure risk for first dose at 12–47 months than separate MMR + varicella / MMRV প্রথম ডোজে জ্বরজনিত খিঁচুনির ঝুঁকি বেশি");
+  notes.push({kind:"warning",en:"Coordinate private MMR with EPI MR; do not omit or substitute EPI doses automatically",bn:"EPI MR-এর বিকল্প স্বয়ংক্রিয়ভাবে নয়"});
+  if(p.mmrBrand==="mmrv")notes.push({kind:"warning",en:"MMRV also contains varicella: check both records; higher febrile-seizure risk for first dose at 12–47 months than separate MMR + varicella",bn:"MMRV প্রথম ডোজে জ্বরজনিত খিঁচুনির ঝুঁকি বেশি"});
  }
- if(cat==="rota"&&["rotavac","rotasiil","2","3","unknown"].indexOf(selectedRota())>=0)notes.push("Product-specific age limits need confirmation; generic CDC/US age limits are not a substitute for the selected label / পণ্যের নিজস্ব বয়সসীমা যাচাই প্রয়োজন");
+ if(cat==="rota"&&["rotavac","rotasiil","2","3","unknown"].indexOf(selectedRota(record))>=0)notes.push({kind:"review",en:"Product-specific age limits need confirmation; generic CDC/US age limits are not a substitute for the selected label",bn:"পণ্যের নিজস্ব বয়সসীমা যাচাই প্রয়োজন"});
  return notes;
 }
 function productHelp(){var p=products(), en=lang==="en", l=function(a,b){return en?a:b};
@@ -435,11 +438,11 @@ function productHelp(){var p=products(), en=lang==="en", l=function(a,b){return 
  $("mmrHelp").textContent=l(p.mmrBrand==="mmrv"?"MMRV contains measles, mumps, rubella AND varicella. Do not count it automatically as replacing EPI MR or all varicella doses.":"Private MMR overlaps EPI measles–rubella protection; clinician should coordinate the records.",p.mmrBrand==="mmrv"?"MMRV-তে চিকেনপক্সের টিকাও আছে। সরকারি MR বা সব চিকেনপক্স ডোজের বিকল্প ধরে নেওয়া যাবে না।":"বেসরকারি MMR ও সরকারি MR-এর সময়সূচি মিলিয়ে চিকিৎসক পরিকল্পনা করবেন।");
  $("productSafety").textContent=l("Clinical review is required for unverified products, local approvals, catch-up dosing, early varicella schedules and MR/MMR/MMRV overlap. MMRV first-dose seizure risk merits explicit discussion. A selected brand never authorises vaccination.","অজানা ব্র্যান্ড, বাংলাদেশে অনুমোদন, দেরিতে ডোজ, আগাম চিকেনপক্স ডোজ ও MR/MMR/MMRV-এর সমন্বয় চিকিৎসক যাচাই করবেন। MMRV-এর প্রথম ডোজে খিঁচুনির ঝুঁকি নিয়ে আলোচনা প্রয়োজন।");
 }
-function allRows(){
- var b=pd(S.dob), doneRows={}, all=G.concat(V), conf=S.ov||{}, actual=S.actual||{};
+function allRows(record=S){
+ var b=pd(record.dob), doneRows={}, all=G.concat(V), conf=record.ov||{}, actual=record.actual||{};
  all.forEach(function(v){
   var original=baseDate(v,b), prev=predecessors[v.id], parent=prev?doneRows[prev]:null;
-  if(v.id==="vz2"&&products().varTiming==="routine")original=addM(b,48);
+  if(v.id==="vz2"&&products(record).varTiming==="routine")original=addM(b,48);
   var prior=parent&&(actual[prev]?pd(actual[prev]):parent.d);
   var min=prior?minNext(v.id,prior):null;
   var planned=min&&min>original?min:original;
@@ -447,24 +450,25 @@ function allRows(){
   var d=override||planned;
   doneRows[v.id]={v:v,d:d,baseline:original,earliest:min,source:override?"confirmed":(min&&min>original?"recalculated":"baseline"),parent:parent};
  });
- return all.filter(function(v){return !(v.id==="rv3"&&(selectedRota()==="2"||selectedRota()==="rotarix")) && !(v.id==="fl2"&&products().fluHistory==="one")}).map(function(v){return doneRows[v.id]});
+ return all.filter(function(v){return !(v.id==="rv3"&&(selectedRota(record)==="2"||selectedRota(record)==="rotarix")) && !(v.id==="fl2"&&products(record).fluHistory==="one")}).map(function(v){return doneRows[v.id]});
 }
-function sched(){return allRows().filter(function(r){return sec==="a"||(sec==="g"?G:V).indexOf(r.v)>=0}).sort(function(a,b){return a.d-b.d || ((G.indexOf(a.v)>=0?0:1)-(G.indexOf(b.v)>=0?0:1))})}
-function rowWarnings(r,b){
- var id=r.v.id, a=S.actual&&S.actual[id]?pd(S.actual[id]):null, date=a||r.d, cutoff=ageCutoffs(b), w=[], brand=selectedRota();
- if(a&&a<b)w.push("Date is before birth / জন্মের আগের দিন");
- if(r.earliest&&date<r.earliest)w.push("Before calculated minimum interval / ন্যূনতম ব্যবধানের আগে");
+function sched(record=S,programme=sec){return allRows(record).filter(function(r){return programme==="a"||(programme==="g"?G:V).indexOf(r.v)>=0}).sort(function(a,b){return a.d-b.d || ((G.indexOf(a.v)>=0?0:1)-(G.indexOf(b.v)>=0?0:1))})}
+function warningDetails(r,b,record,asOf){
+ var id=r.v.id, a=record.actual&&record.actual[id]?pd(record.actual[id]):null, date=a||r.d, cutoff=ageCutoffs(b), w=[], brand=selectedRota(record);
+ if(a&&a<b)w.push({kind:"review",en:"Date is before birth",bn:"জন্মের আগের দিন"});
+ if(r.earliest&&date<r.earliest)w.push({kind:"review",en:"Before calculated minimum interval",bn:"ন্যূনতম ব্যবধানের আগে"});
  if((id==="rv1"||id==="rv2"||id==="rv3")&&date){
-  if(id==="rv1"&&date>cutoff.routineFirst)w.push("Beyond conservative routine first-dose cut-off (14 weeks 6 days) / প্রথম ডোজের নিয়মিত বয়সসীমা পেরিয়েছে");
-  if(id==="rv1"&&brand==="rotateq"&&date>cutoff.rotateqLabelFirst)w.push("RotaTeq label: first dose starts at 6–12 weeks; date exceeds 12 weeks / RotaTeq-এর প্রথম ডোজের লেবেল সীমা পেরিয়েছে");
-  if(id!=="rv1"&&date>cutoff.routineLast)w.push("Beyond conservative 8-month routine limit / ৮ মাসের প্রচলিত বয়সসীমার বাইরে");
-  if(brand==="rotarix"&&date>cutoff.rotarixLast)w.push("Rotarix labelled 24-week completion limit exceeded / Rotarix ২৪ সপ্তাহের সীমা পেরিয়েছে");
-  if(brand==="rotateq"&&date>cutoff.rotateqLast)w.push("RotaTeq labelled 32-week completion limit exceeded / RotaTeq ৩২ সপ্তাহের সীমা পেরিয়েছে");
-  if(brand==="rotateq"&&id!=="rv1"&&r.parent){var ref=S.actual&&S.actual[r.parent.v.id]?pd(S.actual[r.parent.v.id]):r.parent.d;if(date>addD(ref,70))w.push("RotaTeq label indicates 4–10-week interval; clinician review needed / RotaTeq ৪–১০ সপ্তাহ ব্যবধান যাচাই প্রয়োজন")}
+  if(id==="rv1"&&date>cutoff.routineFirst)w.push({kind:"review",en:"Beyond conservative routine first-dose cut-off (14 weeks 6 days)",bn:"প্রথম ডোজের নিয়মিত বয়সসীমা পেরিয়েছে"});
+  if(id==="rv1"&&brand==="rotateq"&&date>cutoff.rotateqLabelFirst)w.push({kind:"review",en:"RotaTeq label: first dose starts at 6–12 weeks; date exceeds 12 weeks",bn:"RotaTeq-এর প্রথম ডোজের লেবেল সীমা পেরিয়েছে"});
+  if(id!=="rv1"&&date>cutoff.routineLast)w.push({kind:"review",en:"Beyond conservative 8-month routine limit",bn:"৮ মাসের প্রচলিত বয়সসীমার বাইরে"});
+  if(brand==="rotarix"&&date>cutoff.rotarixLast)w.push({kind:"review",en:"Rotarix labelled 24-week completion limit exceeded",bn:"Rotarix ২৪ সপ্তাহের সীমা পেরিয়েছে"});
+  if(brand==="rotateq"&&date>cutoff.rotateqLast)w.push({kind:"review",en:"RotaTeq labelled 32-week completion limit exceeded",bn:"RotaTeq ৩২ সপ্তাহের সীমা পেরিয়েছে"});
+  if(brand==="rotateq"&&id!=="rv1"&&r.parent){var ref=record.actual&&record.actual[r.parent.v.id]?pd(record.actual[r.parent.v.id]):r.parent.d;if(date>addD(ref,70))w.push({kind:"review",en:"RotaTeq label indicates 4–10-week interval; clinician review needed",bn:"RotaTeq ৪–১০ সপ্তাহ ব্যবধান যাচাই প্রয়োজন"})}
  }
- if(a&&a>today())w.push("Recorded administration date is in the future / ভবিষ্যতের তারিখ দেওয়া হয়েছে");
- return w.concat(productWarnings(r,b));
+ if(a&&a>asOf)w.push({kind:"review",en:"Recorded administration date is in the future",bn:"ভবিষ্যতের তারিখ দেওয়া হয়েছে"});
+ return w.concat(productWarnings(r,b,record));
 }
+function rowWarnings(r,b){return warningDetails(r,b,S,today()).map(w=>w.en+" / "+w.bn)}
 function dlDate(){return addD(pd(S.dob),104)}
 function nm(){return S.name&&S.name.trim()}
 var recordPanel, editingProfile=false, formStart={name:"",dob:""};
@@ -582,7 +586,9 @@ $("s-g").onclick=function(){sec="g";route()};$("s-p").onclick=function(){sec="p"
 
 window.addEventListener("cvp-language-change",function(e){if(e.detail&&e.detail.lang)setLang(e.detail.lang)});
 try{lang=localStorage.getItem("cvp-language-v1")==="en"?"en":"bn"}catch(e){lang="bn"}
+var dashboard=startDashboard(()=>recordPanel.dashboardContext(),()=>sec,()=>lang);
 recordPanel=startProfiles({
+ dashboardRefresh:()=>dashboard.refresh(),
  language:function(){return lang},editing:function(){return editingProfile},formDraft:identityDraft,
  nameChanged:function(){return $("nm").value!==formStart.name},
  storedName:function(){return editingProfile && formStart.name!==S.name ? S.name : ""},

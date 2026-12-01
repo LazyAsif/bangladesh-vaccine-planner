@@ -12,6 +12,7 @@
    const onPlanner=!!document.getElementById('profiles');
    const items=[
      ['চার্ট দেখুন','See Chart',onPlanner?'#chart':homeLink],
+     ['ড্যাশবোর্ড','Dashboard',(onPlanner?'':homeLink)+'#dashboard'],
      ['নিবন্ধ','Articles',path('articles/index.html')],['উৎস','Sources',path('sources/index.html')],
      ['টিকাদান কেন্দ্র','Vaccine Centres',path('centres/index.html')],
      ['আমার শিশুরা','My Children',(onPlanner?'':homeLink)+'#profiles'],
@@ -32,7 +33,7 @@
    if(links){links.querySelectorAll(':scope > a').forEach(a=>a.remove());links.prepend(...primary)}
    function markCurrent(){
      const canonical=p=>p.replace(/index\.html$/,'');
-     const hash=['#profiles','#backup-panel'].includes(location.hash)?location.hash:'#chart';
+     const hash=['#profiles','#backup-panel','#dashboard'].includes(location.hash)?location.hash:'#chart';
      for(const a of [...primary,...moreLinks]){
        const current=onPlanner?a.hash===hash:canonical(a.pathname)===canonical(location.pathname)&&!a.hash;
        if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
